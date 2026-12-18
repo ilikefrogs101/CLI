@@ -38,7 +38,6 @@ public static class CommandParser {
                     Option option = state.Options.First(option => option.Name == token.token);
                     string value = option.Default is bool defaultValue ? (!defaultValue).ToString() : tokens[token.index + 1];
 
-                    Console.WriteLine(value);
                     return (current.context.WithOption(token.token, option.Parse(value)), option.Default is not bool);
                 }
             ).context;
