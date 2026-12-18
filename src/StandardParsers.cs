@@ -11,4 +11,7 @@ public static class StandardParsers {
     public static object ParseFloat(string input) {
         return float.Parse(input);
     }
+    public static object ParseBool(string input) {
+        return bool.Parse(input);
+    }
 }

@@ -57,6 +57,7 @@ public sealed record CommandContext (
     }
     public ValueResult<T> GetOptionValue<T>(string optionName) {
         if (Options.TryGetValue(optionName, out object output) && output is T result) return ValueResult<T>.Some(result);
+        
         return ValueResult<T>.None;
     }
 }

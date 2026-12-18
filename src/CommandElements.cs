@@ -83,7 +83,12 @@ public sealed record Command (
         };
     }
 }
-public sealed record Option(
+public sealed record Flag(
+    string Name,
+    string Description,
+    object Default
+) : Option(Name, Description, StandardParsers.ParseBool, Default);
+public record Option(
     string Name,
     string Description,
     Func<string, object> Parse,

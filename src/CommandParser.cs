@@ -38,6 +38,7 @@ public static class CommandParser {
                     Option option = state.Options.First(option => option.Name == token.token);
                     string value = option.Default is bool defaultValue ? (!defaultValue).ToString() : tokens[token.index + 1];
 
+                    Console.WriteLine(value);
                     return (current.context.WithOption(token.token, option.Parse(value)), option.Default is not bool);
                 }
             ).context;
@@ -59,10 +60,10 @@ public static class CommandParser {
         if (baseState.Options.Any(option => option.Name == tokens[tokenIndex])) {
             Option opt = baseState.Options.FirstOrDefault(option => option.Name == tokens[tokenIndex]);
             if (opt.Default is bool) {
-                return _parseTokens(tokens, command, tokenIndex + 1, positionalOffset + 1);
+                return baseState.CombinedWith(_parseTokens(tokens, command, tokenIndex + 1, positionalOffset + 1));
             }
             else {
-                return _parseTokens(tokens, command, tokenIndex + 1, positionalOffset + 2);
+                return baseState.CombinedWith(_parseTokens(tokens, command, tokenIndex + 2, positionalOffset + 2));
             }
         }
 
