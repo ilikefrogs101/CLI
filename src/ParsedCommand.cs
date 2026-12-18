@@ -50,12 +50,12 @@ public sealed record CommandContext (
             Options = Options.SetItem(name, value)
         };
     }
-    public ValueResult<T> TryGetParameterValue<T>(string parameterName) {
+    public ValueResult<T> GetParameterValue<T>(string parameterName) {
         if (Parameters.TryGetValue(parameterName, out object output) && output is T result) return ValueResult<T>.Some(result);
 
         return ValueResult<T>.None;
     }
-    public ValueResult<T> TryGetOptionValue<T>(string optionName) {
+    public ValueResult<T> GetOptionValue<T>(string optionName) {
         if (Options.TryGetValue(optionName, out object output) && output is T result) return ValueResult<T>.Some(result);
         return ValueResult<T>.None;
     }
