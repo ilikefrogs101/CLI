@@ -6,6 +6,9 @@ public static class StandardParsers {
         return input.ToString();
     }
     public static object ParseInt(string input) {
-        return Int32.Parse(input);
+        return int.Parse(input);
+    }
+    public static object ParseFloat(string input) {
+        return float.Parse(input);
     }
 }

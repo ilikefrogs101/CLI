@@ -25,7 +25,7 @@ public sealed record ParsedCommand (
         Handler.Invoke(Context);
     }
 }
-public record CommandContext (
+public sealed record CommandContext (
     ImmutableDictionary<string, object> Parameters,
     ImmutableDictionary<string, object> Options
 ) {
@@ -50,10 +50,20 @@ public record CommandContext (
             Options = Options.SetItem(name, value)
         };
     }
-    public T GetParameterValue<T>(string parameterName) {
-        return (T)Parameters[parameterName];
+    public ValueResult<T> TryGetParameterValue<T>(string parameterName) {
+        if (Parameters.TryGetValue(parameterName, out object output) && output is T result) return ValueResult<T>.Some(result);
+
+        return ValueResult<T>.None;
     }
-    public T GetOptionValue<T>(string optionName) {
-        return (T)Options[optionName];
+    public ValueResult<T> TryGetOptionValue<T>(string optionName) {
+        if (Options.TryGetValue(optionName, out object output) && output is T result) return ValueResult<T>.Some(result);
+        return ValueResult<T>.None;
     }
+}
+public sealed record ValueResult<T>(
+    bool Success,
+    T Value
+) {
+    public static ValueResult<T> None => new(false, default);
+    public static ValueResult<T> Some(T value) => new(true, value);
 }
